@@ -3,18 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كود نيمز - نجوم كرة القدم</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+    <title>كود نيمز — نجوم كرة القدم (6×6)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f172a;
-            --card-bg: #1e293b;
-            --card-hover: #334155;
-            --red-team: #e11d48;
-            --blue-team: #2563eb;
-            --neutral: #94a3b8;
-            --assassin: #020617;
-            --text-light: #f8fafc;
+            --bg-900: #070d19;
+            --bg-800: #0f172a;
+            --glass: rgba(15, 23, 42, 0.72);
+            --glass-border: rgba(148, 163, 184, 0.16);
+            --red: #f43f5e;
+            --red-dark: #9f1239;
+            --blue: #3b82f6;
+            --blue-dark: #1e40af;
+            --neutral: #64748b;
+            --assassin: #030712;
+            --gold: #fbbf24;
+            --emerald: #10b981;
+            --text: #f8fafc;
+            --muted: #94a3b8;
         }
 
         * {
@@ -26,225 +34,384 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
             min-height: 100vh;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.16), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(244, 63, 94, 0.16), transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.10), transparent 50%),
+                linear-gradient(180deg, var(--bg-900), var(--bg-800));
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px;
+            padding: 24px 16px 40px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
         }
 
         header {
             text-align: center;
-            margin-bottom: 20px;
-            width: 100%;
-            max-width: 900px;
+            margin-bottom: 18px;
+        }
+
+        .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            margin-bottom: 10px;
         }
 
         h1 {
-            font-size: 2.2rem;
+            font-size: clamp(1.8rem, 3.5vw, 2.7rem);
             font-weight: 900;
-            margin-bottom: 15px;
-            letter-spacing: -0.5px;
-            background: linear-gradient(90deg, #38bdf8, #fb7185);
+            line-height: 1.2;
+            background: linear-gradient(90deg, #ffffff 0%, #93c5fd 45%, #fda4af 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .scoreboard {
-            display: flex;
-            justify-content: space-between;
+        .hud {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            background: rgba(30, 41, 59, 0.8);
-            padding: 12px 24px;
-            border-radius: 16px;
-            margin-bottom: 15px;
-            border: 1px solid #334155;
-            flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 14px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
         }
 
-        .score {
-            font-size: 1.3rem;
-            font-weight: 700;
+        .team-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .team-box.red {
+            background: rgba(244, 63, 94, 0.1);
+            border-color: rgba(244, 63, 94, 0.25);
+        }
+
+        .team-box.blue {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.25);
+        }
+
+        .team-box.starter {
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .team-name {
+            font-weight: 800;
+            font-size: 1.05rem;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .score.red { color: #fb7185; }
-        .score.blue { color: #60a5fa; }
+        .starter-pill {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
 
-        .turn-indicator {
-            font-size: 1.1rem;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: 700;
-            background: #334155;
+        .team-score {
+            font-size: 1.65rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .team-box.red .team-score { color: #fda4af; }
+        .team-box.blue .team-score { color: #93c5fd; }
+
+        .center-status {
+            text-align: center;
+            padding: 0 12px;
+        }
+
+        .turn-pill {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid var(--glass-border);
         }
 
         .controls {
             display: flex;
-            gap: 10px;
-            justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
         }
 
         button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 700;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 800;
             cursor: pointer;
-            transition: all 0.2s ease;
-            color: white;
-            background-color: #334155;
+            color: var(--text);
+            background: rgba(30, 41, 59, 0.85);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
         }
 
         button:hover {
             transform: translateY(-2px);
-            filter: brightness(1.1);
+            filter: brightness(1.08);
         }
 
-        button.btn-primary { background-color: #10b981; }
-        button.btn-spymaster { background-color: #f59e0b; color: #0f172a; }
-        button.btn-spymaster.active { background-color: #ef4444; color: white; }
+        button.primary {
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+        }
 
-        .grid {
+        button.spymaster {
+            background: linear-gradient(135deg, #d97706, #fbbf24);
+            color: #0f172a;
+            border-color: transparent;
+        }
+
+        button.spymaster.active {
+            background: linear-gradient(135deg, #be123c, #f43f5e);
+            color: #fff;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.red { background: var(--red); }
+        .dot.blue { background: var(--blue); }
+        .dot.neutral { background: var(--neutral); }
+        .dot.assassin { background: #020617; border: 1px solid #ef4444; }
+
+        .board {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            width: 100%;
-            max-width: 900px;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
 
         .card {
-            background-color: #f1f5f9;
+            position: relative;
+            height: 92px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #f8fafc, #e2e8f0);
             color: #0f172a;
-            height: 100px;
-            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 10px;
-            font-size: 1.15rem;
-            font-weight: 800;
+            padding: 8px 6px;
+            font-weight: 900;
+            font-size: 0.98rem;
+            line-height: 1.25;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            position: relative;
-            border: 3px solid transparent;
+            box-shadow: 0 6px 0 #cbd5e1, 0 10px 18px rgba(0, 0, 0, 0.25);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .card::before {
+            content: attr(data-num);
+            position: absolute;
+            top: 6px;
+            inset-inline-start: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            opacity: 0.45;
         }
 
         .card:hover:not(.revealed) {
             transform: translateY(-3px);
-            background-color: #ffffff;
+            background: #ffffff;
+            box-shadow: 0 9px 0 #cbd5e1, 0 16px 24px rgba(0, 0, 0, 0.35);
         }
 
-        /* ألوان الكروت عند الكشف أو في وضع القائد */
+        /* وضع القائد */
+        .spymaster-mode .card:not(.revealed).red {
+            background: #ffe4e6;
+            color: var(--red-dark);
+            border-color: var(--red);
+            box-shadow: 0 5px 0 #fda4af;
+        }
+        .spymaster-mode .card:not(.revealed).blue {
+            background: #dbeafe;
+            color: var(--blue-dark);
+            border-color: var(--blue);
+            box-shadow: 0 5px 0 #93c5fd;
+        }
+        .spymaster-mode .card:not(.revealed).neutral {
+            background: #e2e8f0;
+            color: #334155;
+            border-color: #94a3b8;
+        }
+        .spymaster-mode .card:not(.revealed).assassin {
+            background: #0f172a;
+            color: #fca5a5;
+            border-color: #ef4444;
+            box-shadow: 0 5px 0 #020617;
+        }
+
+        /* البطاقات المكشوفة */
+        .card.revealed {
+            cursor: default;
+            transform: translateY(2px);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
         .card.revealed.red {
-            background-color: var(--red-team);
-            color: white;
+            background: linear-gradient(145deg, #fb7185, #be123c);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.25);
         }
         .card.revealed.blue {
-            background-color: var(--blue-team);
-            color: white;
+            background: linear-gradient(145deg, #60a5fa, #1d4ed8);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.25);
         }
         .card.revealed.neutral {
-            background-color: #cbd5e1;
-            color: #475569;
-            opacity: 0.7;
+            background: linear-gradient(145deg, #64748b, #334155);
+            color: #e2e8f0;
+            border-color: rgba(255, 255, 255, 0.14);
+            opacity: 0.78;
         }
         .card.revealed.assassin {
-            background-color: var(--assassin);
-            color: #ef4444;
+            background: radial-gradient(circle at center, #1e293b, #020617);
+            color: #fda4af;
             border-color: #ef4444;
         }
 
-        /* تنسيق وضع القائد (Spymaster) */
-        .spymaster-mode .card:not(.revealed).red {
-            border-color: var(--red-team);
-            background-color: #ffe4e6;
-            color: #9f1239;
-        }
-        .spymaster-mode .card:not(.revealed).blue {
-            border-color: var(--blue-team);
-            background-color: #dbeafe;
-            color: #1e40af;
-        }
-        .spymaster-mode .card:not(.revealed).neutral {
-            border-color: #94a3b8;
-            background-color: #f1f5f9;
-            color: #475569;
-        }
-        .spymaster-mode .card:not(.revealed).assassin {
-            border-color: #020617;
-            background-color: #1e293b;
-            color: #f87171;
-        }
-
-        .card.revealed {
-            cursor: default;
-            transform: scale(0.97);
-        }
-
-        #message-banner {
-            margin-top: 20px;
-            font-size: 1.4rem;
-            font-weight: 900;
+        .banner {
+            margin-top: 18px;
             text-align: center;
+            font-size: 1.35rem;
+            font-weight: 900;
             min-height: 40px;
         }
 
-        @media (max-width: 768px) {
-            .grid {
-                grid-template-columns: repeat(5, 1fr);
-                gap: 6px;
+        @media (max-width: 900px) {
+            .hud {
+                grid-template-columns: 1fr;
+            }
+            .board {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                padding: 12px;
             }
             .card {
-                height: 75px;
-                font-size: 0.85rem;
-                padding: 4px;
+                height: 82px;
+                font-size: 0.88rem;
             }
-            h1 { font-size: 1.6rem; }
         }
-        @media (max-width: 480px) {
-            .grid {
+
+        @media (max-width: 520px) {
+            .board {
                 grid-template-columns: repeat(3, 1fr);
             }
             .card {
-                height: 80px;
-                font-size: 0.95rem;
+                height: 76px;
+                font-size: 0.84rem;
             }
         }
     </style>
 </head>
 <body>
+    <div class="container">
+        <header>
+            <div class="badge-top">⚽ لوحة 36 لاعباً • 6×6</div>
+            <h1>كود نيمز — نجوم كرة القدم</h1>
+        </header>
 
-    <header>
-        <h1>كود نيمز ⚽ نجوم كرة القدم</h1>
-        
-        <div class="scoreboard">
-            <div class="score red">🔴 الأحمر: <span id="red-score">0</span></div>
-            <div class="turn-indicator" id="turn-text">اضغط على "لعبة جديدة"</div>
-            <div class="score blue">🔵 الأزرق: <span id="blue-score">0</span></div>
-        </div>
+        <section class="hud">
+            <div class="team-box red" id="red-box">
+                <div class="team-name">
+                    <span>🔴 الفريق الأحمر</span>
+                    <span class="starter-pill" id="red-starter" style="display:none;">يبدأ</span>
+                </div>
+                <div class="team-score" id="red-score">0</div>
+            </div>
+
+            <div class="center-status">
+                <div class="turn-pill" id="turn-text">جاهز للبدء</div>
+            </div>
+
+            <div class="team-box blue" id="blue-box">
+                <div class="team-name">
+                    <span>🔵 الفريق الأزرق</span>
+                    <span class="starter-pill" id="blue-starter" style="display:none;">يبدأ</span>
+                </div>
+                <div class="team-score" id="blue-score">0</div>
+            </div>
+        </section>
 
         <div class="controls">
-            <button class="btn-primary" onclick="initGame()">🔄 لعبة جديدة</button>
-            <button class="btn-spymaster" id="spymaster-btn" onclick="toggleSpymaster()">👁️ وضع القائد (كشف الألوان)</button>
+            <button class="primary" onclick="initGame()">🔄 جولة جديدة (36 لاعباً)</button>
+            <button class="spymaster" id="spymaster-btn" onclick="toggleSpymaster()">👁️ وضع القائد</button>
+            <button onclick="endTurn()">⏭️ إنهاء الدور</button>
         </div>
-    </header>
 
-    <div class="grid" id="board"></div>
-    <div id="message-banner"></div>
+        <div class="legend">
+            <span><i class="dot red"></i> أحمر</span>
+            <span><i class="dot blue"></i> أزرق</span>
+            <span><i class="dot neutral"></i> محايد (10)</span>
+            <span><i class="dot assassin"></i> القاتل (1)</span>
+        </div>
+
+        <main class="board" id="board"></main>
+        <div class="banner" id="banner"></div>
+    </div>
 
     <script>
-        // قائمة لاعبين حاليين وقدامى (يمكنك إضافة أو تعديل الأسماء هنا بسهولة)
+        const BOARD_SIZE = 36;
+
         const playersList = [
             // أساطير وقدامى
             "بيليه", "مارادونا", "زين الدين زيدان", "رونالدو الظاهرة", "رونالدينيو",
@@ -271,15 +438,17 @@
         let cards = [];
         let redRemaining = 0;
         let blueRemaining = 0;
+        let currentTurn = 'red';
         let isSpymaster = false;
         let gameOver = false;
 
-        function shuffle(array) {
-            for (let i = array.length - 1; i > 0; i--) {
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
+                [copy[i], copy[j]] = [copy[j], copy[i]];
             }
-            return array;
+            return copy;
         }
 
         function initGame() {
@@ -287,40 +456,53 @@
             isSpymaster = false;
             document.getElementById('board').classList.remove('spymaster-mode');
             document.getElementById('spymaster-btn').classList.remove('active');
-            document.getElementById('spymaster-btn').innerText = '👁️ وضع القائد (كشف الألوان)';
-            document.getElementById('message-banner').innerText = '';
+            document.getElementById('spymaster-btn').innerText = '👁️ وضع القائد';
+            document.getElementById('banner').innerText = '';
 
-            // اختيار 25 لاعباً عشوائياً
-            const selectedPlayers = shuffle([...playersList]).slice(0, 25);
-
-            // تحديد الفريق الذي يبدأ (9 كروت للأول و8 للثاني)
+            const selected = shuffle(playersList).slice(0, BOARD_SIZE);
             const redStarts = Math.random() < 0.5;
-            const redCount = redStarts ? 9 : 8;
-            const blueCount = redStarts ? 8 : 9;
+            currentTurn = redStarts ? 'red' : 'blue';
 
-            redRemaining = redCount;
-            blueRemaining = blueCount;
+            // 13 + 12 + 10 + 1 = 36
+            redRemaining = redStarts ? 13 : 12;
+            blueRemaining = redStarts ? 12 : 13;
 
-            document.getElementById('turn-text').innerText = redStarts 
-                ? "البداية عند الفريق الأحمر 🔴" 
-                : "البداية عند الفريق الأزرق 🔵";
+            document.getElementById('red-starter').style.display = redStarts ? 'inline-block' : 'none';
+            document.getElementById('blue-starter').style.display = redStarts ? 'none' : 'inline-block';
+            document.getElementById('red-box').classList.toggle('starter', redStarts);
+            document.getElementById('blue-box').classList.toggle('starter', !redStarts);
 
-            // توزيع الأدوار (أحمر، أزرق، محايد، قاتل)
-            let roles = [];
-            for (let i = 0; i < redCount; i++) roles.push('red');
-            for (let i = 0; i < blueCount; i++) roles.push('blue');
-            for (let i = 0; i < 7; i++) roles.push('neutral');
-            roles.push('assassin');
+            let roles = [
+                ...Array(redRemaining).fill('red'),
+                ...Array(blueRemaining).fill('blue'),
+                ...Array(10).fill('neutral'),
+                'assassin'
+            ];
             roles = shuffle(roles);
 
-            cards = selectedPlayers.map((name, index) => ({
+            cards = selected.map((name, i) => ({
                 name,
-                role: roles[index],
+                role: roles[i],
                 revealed: false
             }));
 
-            updateScores();
+            updateHUD();
             renderBoard();
+        }
+
+        function updateHUD() {
+            document.getElementById('red-score').innerText = redRemaining;
+            document.getElementById('blue-score').innerText = blueRemaining;
+            const turnEl = document.getElementById('turn-text');
+            if (gameOver) return;
+            turnEl.innerText = currentTurn === 'red' ? 'دور الفريق الأحمر 🔴' : 'دور الفريق الأزرق 🔵';
+            turnEl.style.borderColor = currentTurn === 'red' ? 'rgba(244, 63, 94, 0.5)' : 'rgba(59, 130, 246, 0.5)';
+        }
+
+        function endTurn() {
+            if (gameOver) return;
+            currentTurn = currentTurn === 'red' ? 'blue' : 'red';
+            updateHUD();
         }
 
         function renderBoard() {
@@ -328,52 +510,56 @@
             board.innerHTML = '';
 
             cards.forEach((card, index) => {
-                const div = document.createElement('div');
-                div.className = `card ${card.role}`;
-                if (card.revealed) div.classList.add('revealed');
-                div.innerText = card.name;
-                div.onclick = () => revealCard(index);
-                board.appendChild(div);
+                const el = document.createElement('div');
+                el.className = `card ${card.role}${card.revealed ? ' revealed' : ''}`;
+                el.dataset.num = index + 1;
+                el.innerText = card.name;
+                el.onclick = () => revealCard(index);
+                board.appendChild(el);
             });
         }
 
         function revealCard(index) {
             if (gameOver || cards[index].revealed) return;
 
-            cards[index].revealed = true;
-            const role = cards[index].role;
+            const card = cards[index];
+            card.revealed = true;
 
-            if (role === 'red') redRemaining--;
-            if (role === 'blue') blueRemaining--;
+            if (card.role === 'red') redRemaining--;
+            if (card.role === 'blue') blueRemaining--;
 
-            updateScores();
+            updateHUD();
             renderBoard();
-            checkGameStatus(role);
-        }
 
-        function updateScores() {
-            document.getElementById('red-score').innerText = redRemaining;
-            document.getElementById('blue-score').innerText = blueRemaining;
-        }
+            const banner = document.getElementById('banner');
+            if (card.role === 'assassin') {
+                gameOver = true;
+                const winner = currentTurn === 'red' ? 'الأزرق 🔵' : 'الأحمر 🔴';
+                banner.innerText = `💀 تم كشف القاتل! فاز الفريق ${winner}`;
+                banner.style.color = '#fda4af';
+                revealAll();
+                return;
+            }
 
-        function checkGameStatus(lastRole) {
-            const banner = document.getElementById('message-banner');
-            
-            if (lastRole === 'assassin') {
+            if (redRemaining === 0) {
                 gameOver = true;
-                banner.innerText = "💀 انتهت اللعبة! تم كشف البطاقة السوداء (القاتل).";
-                banner.style.color = "#ef4444";
+                banner.innerText = '🏆 انتهت الجولة! فاز الفريق الأحمر 🔴';
+                banner.style.color = '#fda4af';
                 revealAll();
-            } else if (redRemaining === 0) {
+                return;
+            }
+
+            if (blueRemaining === 0) {
                 gameOver = true;
-                banner.innerText = "🎉 مبروك! فاز الفريق الأحمر!";
-                banner.style.color = "#fb7185";
+                banner.innerText = '🏆 انتهت الجولة! فاز الفريق الأزرق 🔵';
+                banner.style.color = '#93c5fd';
                 revealAll();
-            } else if (blueRemaining === 0) {
-                gameOver = true;
-                banner.innerText = "🎉 مبروك! فاز الفريق الأزرق!";
-                banner.style.color = "#60a5fa";
-                revealAll();
+                return;
+            }
+
+            // إذا كشف الفريق بطاقة ليست له، ينتقل الدور تلقائياً
+            if (card.role !== currentTurn) {
+                endTurn();
             }
         }
 
@@ -387,19 +573,11 @@
             isSpymaster = !isSpymaster;
             const board = document.getElementById('board');
             const btn = document.getElementById('spymaster-btn');
-            
-            if (isSpymaster) {
-                board.classList.add('spymaster-mode');
-                btn.classList.add('active');
-                btn.innerText = '🙈 إخفاء وضع القائد';
-            } else {
-                board.classList.remove('spymaster-mode');
-                btn.classList.remove('active');
-                btn.innerText = '👁️ وضع القائد (كشف الألوان)';
-            }
+            board.classList.toggle('spymaster-mode', isSpymaster);
+            btn.classList.toggle('active', isSpymaster);
+            btn.innerText = isSpymaster ? '🙈 إخفاء وضع القائد' : '👁️ وضع القائد';
         }
 
-        // تشغيل اللعبة عند فتح الصفحة
         initGame();
     </script>
 </body>
